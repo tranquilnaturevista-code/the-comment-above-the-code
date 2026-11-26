@@ -47,10 +47,18 @@ def main():
         sys.exit(1)
 
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+    except OSError as exc:
+        print("cannot create output directory: " + str(exc), file=sys.stderr)
+        sys.exit(1)
     path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(ENTRY)
+    try:
+        with open(path, "w", encoding="utf-8", newline="") as handle:
+            handle.write(ENTRY)
+    except OSError as exc:
+        print("cannot write entry: " + str(exc), file=sys.stderr)
+        sys.exit(1)
 
     with open(path, encoding="utf-8") as handle:
         written = handle.read()
